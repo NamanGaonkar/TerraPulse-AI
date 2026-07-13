@@ -1,0 +1,10 @@
+-- ============================================================
+-- TerraPulse — Changes2
+-- All required RLS policies already exist in supabase-schema.sql.
+-- The bio_journal DELETE policy was included from the start:
+--   CREATE POLICY "bio_journal_delete_own"
+--     ON public.bio_journal FOR DELETE
+--     USING (auth.uid() = user_id);
+--
+-- No additional SQL changes needed.
+-- ============================================================
