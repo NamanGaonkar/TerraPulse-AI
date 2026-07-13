@@ -11,7 +11,6 @@ const HeroSection: React.FC = () => {
   });
 
   // Parallax layers
-  const headingY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const subheadingY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const buttonY = useTransform(scrollYProgress, [0, 1], [0, 30]);
 

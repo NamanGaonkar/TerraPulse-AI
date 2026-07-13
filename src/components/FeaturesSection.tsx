@@ -47,12 +47,6 @@ const features: Feature[] = [
   },
 ];
 
-const staggerDelay = (i: number, base: number) => ({
-  delay: i * base,
-  duration: 0.8,
-  ease: [0.25, 0.1, 0.25, 1],
-});
-
 const FeaturesSection: React.FC = () => {
   const [expandedIndex, setExpandedIndex] = React.useState<number | null>(null);
   const { ref, y } = useParallax({ offset: [80, -80] });
@@ -104,18 +98,16 @@ const FeaturesSection: React.FC = () => {
                 key={feature.title}
                 ref={cardRef as React.RefObject<HTMLDivElement | null>}
                 style={{ y: cardY, opacity: cardOpacity, scale: cardScale }}
-                initial={{ opacity: 0, y: 80, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 80, scale: 0.95, transition: { delay: index * 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, transition: { delay: index * 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={staggerDelay(index, 0.2)}
                 role="button"
                 tabIndex={0}
                 aria-expanded={isExpanded}
                 className="group relative overflow-hidden rounded-xl transition-all duration-500 cursor-pointer"
                 onClick={() => setExpandedIndex(isExpanded ? null : index)}
                 onKeyDown={handleKeyDown(index)}
-                whileHover={{ scale: 1.01 }}
-                transition={{ duration: 0.3 }}
+                whileHover={{ scale: 1.01, transition: { duration: 0.3 } }}
               >
                 <div className="absolute inset-0 bg-black/70" />
                 <div

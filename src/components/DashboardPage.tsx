@@ -333,7 +333,7 @@ const DashboardPage: React.FC = () => {
         if (user) {
           supabase.from('user_coordinates').upsert({
             user_id: user.id, latitude: newLat, longitude: newLng, updated_at: new Date().toISOString(),
-          }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
+          }, { onConflict: 'user_id' }).then(() => {}, () => {});
         }
         setGeoLoading(false);
       },
@@ -823,7 +823,7 @@ const DashboardPage: React.FC = () => {
                 if (user) {
                   supabase.from('user_coordinates').upsert({
                     user_id: user.id, latitude: newLat, longitude: newLng, updated_at: new Date().toISOString(),
-                }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
+                }, { onConflict: 'user_id' }).then(() => {}, () => {});
               }
             }} />
               <MapFlyTo lat={lat} lng={lng} />

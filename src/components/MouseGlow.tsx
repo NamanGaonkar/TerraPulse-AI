@@ -49,9 +49,9 @@ const MouseGlow: React.FC = () => {
         background:
           'radial-gradient(circle, rgba(59,130,246,0.08) 0%, rgba(139,92,246,0.05) 30%, transparent 70%)',
         willChange: 'transform',
-        opacity: isVisible ? 1 : 0,
-        transition: { opacity: { duration: 0.5 } },
       }}
+      animate={{ opacity: isVisible ? 1 : 0 }}
+      transition={{ opacity: { duration: 0.5 } }}
     />
   );
 };
