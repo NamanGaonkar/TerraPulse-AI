@@ -158,11 +158,11 @@ function Shimmer({ className = '' }: { className?: string }) {
 /*  Card wrapper (Nothing OS white card)                              */
 /* ------------------------------------------------------------------ */
 
-function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Card({ children, className = '', style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   return (
     <div
       className={`bg-white rounded-xl ${className}`}
-      style={{ boxShadow: 'var(--card-shadow)' }}
+      style={{ boxShadow: 'var(--card-shadow)', ...style }}
     >
       {children}
     </div>
@@ -333,7 +333,7 @@ const DashboardPage: React.FC = () => {
         if (user) {
           supabase.from('user_coordinates').upsert({
             user_id: user.id, latitude: newLat, longitude: newLng, updated_at: new Date().toISOString(),
-          }, { onConflict: 'user_id' }).catch(() => {});
+          }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
         }
         setGeoLoading(false);
       },
@@ -437,7 +437,7 @@ const DashboardPage: React.FC = () => {
     try {
       const client = getGeminiClient();
       const model = client.getGenerativeModel({ model: 'gemini-3.1-flash-lite' });
-      const prompt = buildEcoPrompt(telemetryPayload as Record<string, unknown>);
+      const prompt = buildEcoPrompt(telemetryPayload as unknown as Record<string, unknown>);
       const result = await model.generateContent(prompt);
       setAiResult(result.response.text() ?? 'No response from model.');
     } catch (err: any) {
@@ -808,7 +808,7 @@ const DashboardPage: React.FC = () => {
           <h2 className="text-xs tracking-widest uppercase font-mono mb-4" style={{ color: 'var(--text-muted-strong)' }}>
             Location
           </h2>
-          <Card className="overflow-hidden" style={{ padding: 0, position: 'relative', zIndex: 1 }}>
+          <Card className="overflow-hidden" style={{ padding: 0, position: 'relative' as const, zIndex: 1 }}>
             <div style={{ height: 'min(40vw, 320px)' }}>
             <MapContainer
               center={[lat, lng]}
@@ -823,9 +823,9 @@ const DashboardPage: React.FC = () => {
                 if (user) {
                   supabase.from('user_coordinates').upsert({
                     user_id: user.id, latitude: newLat, longitude: newLng, updated_at: new Date().toISOString(),
-                  }, { onConflict: 'user_id' }).catch(() => {});
-                }
-              }} />
+                }, { onConflict: 'user_id' }).then(() => {}).catch(() => {});
+              }
+            }} />
               <MapFlyTo lat={lat} lng={lng} />
             </MapContainer>
             </div>

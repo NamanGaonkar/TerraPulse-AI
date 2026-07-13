@@ -47,31 +47,11 @@ const features: Feature[] = [
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 80, scale: 0.95 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      delay: i * 0.2,
-      duration: 0.8,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
-  }),
-};
-
-const detailItemVariants = {
-  hidden: { opacity: 0 },
-  visible: (i: number) => ({
-    opacity: 1,
-    transition: {
-      delay: i * 0.06,
-      duration: 0.35,
-      ease: 'easeOut',
-    },
-  }),
-};
+const staggerDelay = (i: number, base: number) => ({
+  delay: i * base,
+  duration: 0.8,
+  ease: [0.25, 0.1, 0.25, 1],
+});
 
 const FeaturesSection: React.FC = () => {
   const [expandedIndex, setExpandedIndex] = React.useState<number | null>(null);
@@ -124,11 +104,10 @@ const FeaturesSection: React.FC = () => {
                 key={feature.title}
                 ref={cardRef as React.RefObject<HTMLDivElement | null>}
                 style={{ y: cardY, opacity: cardOpacity, scale: cardScale }}
-                custom={index}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
+                initial={{ opacity: 0, y: 80, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-50px' }}
+                transition={staggerDelay(index, 0.2)}
                 role="button"
                 tabIndex={0}
                 aria-expanded={isExpanded}
@@ -194,10 +173,9 @@ const FeaturesSection: React.FC = () => {
                           <motion.li
                             key={i}
                             className="flex items-start gap-3"
-                            custom={i}
-                            variants={detailItemVariants}
-                            initial="hidden"
-                            animate={isExpanded ? 'visible' : 'hidden'}
+                            initial={{ opacity: 0 }}
+                            animate={isExpanded ? { opacity: 1 } : { opacity: 0 }}
+                            transition={{ delay: i * 0.06, duration: 0.35, ease: 'easeOut' }}
                           >
                             <span className="text-gray-400 mt-0.5 flex-shrink-0">—</span>
                             <span
