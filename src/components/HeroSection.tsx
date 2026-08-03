@@ -39,7 +39,7 @@ const HeroSection: React.FC = () => {
         {/* Subheading tagline */}
         <motion.div style={{ y: subheadingY }}>
           <p
-            className="text-base sm:text-lg md:text-xl text-gray-300 mt-8 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-white mt-8 max-w-2xl mx-auto leading-relaxed"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
             Monitoring micro-environmental shifts, logging biodiversity, and
@@ -51,7 +51,7 @@ const HeroSection: React.FC = () => {
         <motion.div style={{ y: buttonY }} className="mt-10">
           <Link
             to="/signup"
-            className="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-all duration-200 no-underline"
+            className="inline-flex items-center gap-2 !bg-white !text-black px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-all duration-200 no-underline"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
             Get Started

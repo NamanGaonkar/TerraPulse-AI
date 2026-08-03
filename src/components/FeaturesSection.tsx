@@ -76,7 +76,7 @@ const FeaturesSection: React.FC = () => {
           What We Offer
         </motion.h2>
         <motion.p
-          className="text-gray-300 max-w-xl mx-auto text-sm md:text-base leading-relaxed"
+          className="text-white max-w-xl mx-auto text-sm md:text-base leading-relaxed"
           style={{ fontFamily: 'Inter, sans-serif' }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -131,7 +131,7 @@ const FeaturesSection: React.FC = () => {
                       {feature.title}
                     </h3>
                     <motion.span
-                      className="text-sm flex-shrink-0 text-gray-400"
+                      className="text-sm flex-shrink-0 text-white"
                       style={{ fontFamily: 'Inter, sans-serif' }}
                       animate={{ rotate: isExpanded ? 180 : 0 }}
                       transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -142,7 +142,7 @@ const FeaturesSection: React.FC = () => {
                     </motion.span>
                   </div>
                   <p
-                    className="text-sm md:text-base mt-1.5 leading-relaxed text-gray-200"
+                    className="text-sm md:text-base mt-1.5 leading-relaxed text-white"
                     style={{ fontFamily: 'Inter, sans-serif' }}
                   >
                     {feature.description}
@@ -169,9 +169,9 @@ const FeaturesSection: React.FC = () => {
                             animate={isExpanded ? { opacity: 1 } : { opacity: 0 }}
                             transition={{ delay: i * 0.06, duration: 0.35, ease: 'easeOut' }}
                           >
-                            <span className="text-gray-400 mt-0.5 flex-shrink-0">—</span>
+                            <span className="text-white mt-0.5 flex-shrink-0">—</span>
                             <span
-                              className="text-sm leading-relaxed text-gray-200"
+                              className="text-sm leading-relaxed text-white"
                               style={{ fontFamily: 'Inter, sans-serif' }}
                             >
                               {detail}

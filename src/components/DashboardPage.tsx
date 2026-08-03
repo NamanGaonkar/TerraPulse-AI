@@ -561,9 +561,14 @@ const DashboardPage: React.FC = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.3 }}
       >
-        <span className="text-lg tracking-tight" style={{ fontFamily: '"Instrument Serif", serif', color: 'var(--text-primary)' }}>
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="text-lg tracking-tight hover:opacity-70 transition-opacity"
+          style={{ fontFamily: '"Instrument Serif", serif', color: 'var(--text-primary)' }}
+        >
           TerraPulse
-        </span>
+        </button>
         <div className="flex items-center gap-5">
           <button onClick={() => navigate('/')} className="text-xs uppercase tracking-widest font-mono hover:opacity-70 transition-opacity" style={{ color: 'var(--text-primary)' }}>Home</button>
           <button onClick={() => setChatOpen(!chatOpen)} className="text-xs uppercase tracking-widest font-mono hover:opacity-70 transition-opacity" style={{ color: 'var(--text-primary)' }}>

@@ -271,7 +271,7 @@ const SignInPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl text-sm font-medium text-black bg-white hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 mt-1"
+                className="w-full py-2.5 rounded-xl text-sm font-medium !text-black !bg-white hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 mt-1"
                 style={{ fontFamily: 'Inter, sans-serif' }}
               >
                 {loading ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}

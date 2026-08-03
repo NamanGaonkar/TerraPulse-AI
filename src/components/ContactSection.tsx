@@ -30,7 +30,7 @@ const ContactSection: React.FC = () => {
 
           {/* Description */}
           <motion.p
-            className="text-sm text-gray-400 mb-10 leading-relaxed"
+            className="text-sm text-white mb-10 leading-relaxed"
             style={{ fontFamily: 'Inter, sans-serif' }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ const ContactSection: React.FC = () => {
               href="https://naman-gaonkar.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-all duration-200 no-underline"
+              className="inline-flex items-center gap-2 !bg-white !text-black border border-white/80 px-8 py-3.5 rounded-lg text-sm font-semibold shadow-lg hover:bg-gray-100 transition-all duration-200 no-underline"
               style={{ fontFamily: 'Inter, sans-serif' }}
             >
               View Portfolio & Projects
@@ -74,7 +74,7 @@ const ContactSection: React.FC = () => {
 
           {/* Footer */}
           <motion.p
-            className="text-xs mt-16 text-gray-600"
+            className="text-xs mt-16 text-white"
             style={{ fontFamily: 'Inter, sans-serif' }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
