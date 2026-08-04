@@ -37,11 +37,11 @@ html {
 [data-theme="dark"] {
   --bg-ivory: #141414;
   --text-primary: #e5e5e5;
-  --text-muted: #9ca3af;
-  --text-muted-strong: #a1a1aa;
-  --text-muted-light: #6b7280;
-  --border-light: #2a2a2a;
-  --border-medium: #333333;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --text-muted-strong: rgba(255, 255, 255, 0.9);
+  --text-muted-light: rgba(255, 255, 255, 0.62);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.22);
   --card-bg: #1f1f1f;
   --card-shadow: 0 8px 30px rgba(0,0,0,0.15);
   --shimmer-from: #2a2a2a;
@@ -51,6 +51,32 @@ html {
 /* Dark mode overrides for utility classes used in components */
 [data-theme="dark"] .bg-white {
   background-color: var(--card-bg) !important;
+}
+[data-theme="dark"] .dashboard-page {
+  color: #ffffff;
+}
+[data-theme="dark"] .dashboard-page .text-stone-700,
+[data-theme="dark"] .dashboard-page .text-stone-500,
+[data-theme="dark"] .dashboard-page .text-stone-400,
+[data-theme="dark"] .dashboard-page .text-gray-600,
+[data-theme="dark"] .dashboard-page .text-gray-400 {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+[data-theme="dark"] .dashboard-page .border-stone-300 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+[data-theme="dark"] .dashboard-page button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+[data-theme="dark"] .dashboard-page button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+[data-theme="dark"] .dashboard-page button.bg-transparent,
+[data-theme="dark"] .dashboard-page button.border-0 {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 [data-theme="dark"] .text-stone-500,
 [data-theme="dark"] .text-stone-700 {

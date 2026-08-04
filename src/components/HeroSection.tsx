@@ -2,9 +2,11 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import AnimatedHeading from './AnimatedHeading';
+import { useAuth } from './AuthContext';
 
 const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -50,11 +52,11 @@ const HeroSection: React.FC = () => {
         {/* Get Started Button - immediately visible, solid white style */}
         <motion.div style={{ y: buttonY }} className="mt-10">
           <Link
-            to="/signup"
+            to={user ? '/dashboard' : '/signup'}
             className="inline-flex items-center gap-2 !bg-white !text-black px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-all duration-200 no-underline"
             style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            Get Started
+            {user ? 'Go to Dashboard' : 'Get Started'}
             <svg
               width="16"
               height="16"

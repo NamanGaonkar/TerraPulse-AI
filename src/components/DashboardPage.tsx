@@ -545,7 +545,7 @@ const DashboardPage: React.FC = () => {
 
   return (
     <motion.div
-      className="min-h-screen"
+      className="dashboard-page min-h-screen"
       style={{ background: 'var(--bg-ivory)', color: 'var(--text-primary)', fontFamily: 'Inter, sans-serif' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
